@@ -98,7 +98,6 @@ title: Architecture Review
 author: Jane Doe
 date: 2026-06-15
 pdf:
-  showLogo: true
   logo: ./assets/logo.png
   header: "CONFIDENTIAL"
   footer: "Acme Corp"
@@ -132,7 +131,6 @@ flowchart TD
 | `pdfexporter.pageFormat` | `A4` | A4, Letter, Legal, Tabloid |
 | `pdfexporter.renderMermaid` | `true` | Render Mermaid diagrams |
 | `pdfexporter.mermaidTheme` | `default` | default, dark, forest, neutral |
-| `pdfexporter.showLogo` | `true` | “Powered by MD-PDF Exporter” branding at end of PDF |
 | `pdfexporter.headerFooter.enabled` | `true` | Header and footer in PDFs |
 | `pdfexporter.headerFooter.showPageNumbers` | `true` | Page numbers in the footer |
 | `pdfexporter.batchRecursive` | `false` | Include subfolders when exporting a folder |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Exported PDFs no longer carry the "Powered by MD-PDF Exporter" branding footer. The `pdfexporter.showLogo` setting and the `showLogo` front matter key are removed (a leftover `showLogo` in front matter is ignored). The cover-page `logo` is unchanged.
+
 ## 0.2.6
 
 - **MD Preview now shows the real PDF.** It runs the same export as Export to PDF and draws the pages with PDF.js, so the page size, page breaks, diagram sizes, cover page, header, footer and page numbers match the exported file. Previously it was a plain HTML page that ignored front matter, could switch to dark styles, and had no pages.

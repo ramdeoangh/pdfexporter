@@ -343,16 +343,6 @@ export function fitMermaidDiagramsForPrint(
 
     const height = child.getBoundingClientRect().height;
 
-    // Branding is not worth a page of its own: keep it only if it fits on the
-    // page where the content ends.
-    if (child.matches(".pdf-powered-by")) {
-      const contentPageEnd = pageEndOf(Math.max(0, previousBottom - 1));
-      if (top + height > contentPageEnd - estimateSafetyPx) {
-        child.remove();
-      }
-      continue;
-    }
-
     const style = getComputedStyle(child);
     const unbreakable =
       style.breakInside === "avoid" ||
