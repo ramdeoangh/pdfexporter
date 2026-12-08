@@ -11,7 +11,6 @@ export interface ExporterConfig {
   renderMermaid: boolean;
   mermaidTheme: string;
   exportTimeout: number;
-  showLogo: boolean;
   headerFooterEnabled: boolean;
   showPageNumbers: boolean;
   batchRecursive: boolean;
@@ -31,7 +30,6 @@ export function getExporterConfig(): ExporterConfig {
     renderMermaid: config.get<boolean>("renderMermaid", true),
     mermaidTheme: config.get<string>("mermaidTheme", "default"),
     exportTimeout: config.get<number>("exportTimeout", 60000),
-    showLogo: config.get<boolean>("showLogo", true),
     headerFooterEnabled: config.get<boolean>("headerFooter.enabled", true),
     showPageNumbers: config.get<boolean>("headerFooter.showPageNumbers", true),
     batchRecursive: config.get<boolean>("batchRecursive", false),

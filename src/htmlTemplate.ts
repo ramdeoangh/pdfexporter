@@ -1,6 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
-import { getLogoPath, getVendorAssetPath } from "./paths";
+import { getVendorAssetPath } from "./paths";
 
 function readAsset(assetPath: string): string {
   return fs.readFileSync(assetPath, "utf8");
@@ -33,7 +33,6 @@ export function buildHtmlDocument(options: {
   renderMermaid: boolean;
   mermaidTheme: string;
   extensionPath?: string;
-  showLogo?: boolean;
   customLogoPath?: string;
 }): string {
   const githubCss = readAsset(
@@ -45,13 +44,6 @@ export function buildHtmlDocument(options: {
   const mermaidScript = options.renderMermaid
     ? readAsset(getVendorAssetPath(options.extensionPath, "mermaid.min.js"))
     : "";
-
-  const brandingLogoPath =
-    options.showLogo !== false ? getLogoPath(options.extensionPath) : undefined;
-
-  const brandingLogoDataUri = brandingLogoPath
-    ? readImageAsDataUri(brandingLogoPath)
-    : undefined;
 
   const coverLogoDataUri = options.customLogoPath
     ? readImageAsDataUri(options.customLogoPath)
@@ -68,14 +60,6 @@ export function buildHtmlDocument(options: {
       ${options.documentDate ? `<p class="doc-cover-meta">${escapeHtml(options.documentDate)}</p>` : ""}
     </section>`
     : "";
-
-  const poweredByFooter =
-    brandingLogoDataUri
-      ? `<footer class="pdf-powered-by">
-      <img src="${brandingLogoDataUri}" alt="MD-PDF Exporter" class="pdf-powered-by-logo" />
-      <span>Powered by MD-PDF Exporter</span>
-    </footer>`
-      : "";
 
   // __mermaidReady is set in `finally` so the exporter never waits out the full
   // timeout because of one bad diagram or a script that failed to load.
@@ -427,27 +411,6 @@ export function buildHtmlDocument(options: {
         overflow: visible !important;
       }
     }
-
-    .pdf-powered-by {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 2.5em;
-      padding-top: 1em;
-      border-top: 1px solid #d0d7de;
-      color: #57606a;
-      font-size: 9pt;
-      page-break-inside: avoid;
-    }
-
-    /* Needs .markdown-body img specificity, or the logo renders full width. */
-    .markdown-body img.pdf-powered-by-logo {
-      height: 20px;
-      width: auto;
-      object-fit: contain;
-      opacity: 0.85;
-    }
   </style>
   ${options.renderMermaid ? `<script>${mermaidScript}</script>` : ""}
 </head>
@@ -455,7 +418,6 @@ export function buildHtmlDocument(options: {
   <div class="page markdown-body">
     ${coverBlock}
     ${options.bodyHtml}
-    ${poweredByFooter}
   </div>
   ${mermaidInit}
 </body>

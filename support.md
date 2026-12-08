@@ -196,7 +196,6 @@ If another PDF still fails in that viewer:
 | `pdfexporter.pageFormat` | `A4` | A4, Letter, Legal, Tabloid |
 | `pdfexporter.renderMermaid` | `true` | Render Mermaid in PDF and preview |
 | `pdfexporter.mermaidTheme` | `default` | default, dark, forest, neutral |
-| `pdfexporter.showLogo` | `true` | Logo in exported PDF |
 | `pdfexporter.headerFooter.enabled` | `true` | Header and footer in PDF |
 | `pdfexporter.headerFooter.showPageNumbers` | `true` | Page numbers in footer |
 | `pdfexporter.batchRecursive` | `false` | Subfolders when exporting a folder |

@@ -62,7 +62,6 @@ export async function exportMarkdownToPdf(
     renderMermaid: settings.renderMermaid,
     mermaidTheme: settings.mermaidTheme,
     extensionPath: options.extensionPath,
-    showLogo: settings.showLogo,
     customLogoPath: settings.customLogoPath,
   });
 
