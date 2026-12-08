@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8
+
+- The extension icon is 256x256 (about 32 KB, was 1.4 MB) so the package passes the Marketplace 1024 KB icon limit. No other changes from 0.2.7.
+
 ## 0.2.7
 
 - Exported PDFs no longer carry the "Powered by MD-PDF Exporter" branding footer. The `pdfexporter.showLogo` setting and the `showLogo` front matter key are removed (a leftover `showLogo` in front matter is ignored). The cover-page `logo` is unchanged.
