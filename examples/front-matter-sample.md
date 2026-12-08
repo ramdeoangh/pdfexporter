@@ -3,7 +3,6 @@ title: Front Matter Sample
 author: MD-PDF Exporter Team
 date: 2026-06-15
 pdf:
-  showLogo: true
   showPageNumbers: true
   header: "DRAFT — Internal Use"
   footer: "Acme Corp"
@@ -29,7 +28,6 @@ title: Document title
 author: Author name
 date: 2026-06-15
 pdf:
-  showLogo: true
   logo: ./path/to/logo.png
   showPageNumbers: true
   header: Custom header text

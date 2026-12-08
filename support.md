@@ -32,6 +32,8 @@ When opening an issue, please include:
 2. Right-click → **MD-PDF Exporter** → **MD Preview**
 3. Or `Ctrl+Shift+M` (Mac: `Cmd+Shift+M`)
 
+The preview shows the actual PDF that **Export to PDF** produces (same pages, breaks, header and footer), including unsaved edits. It refreshes when you save; click **Refresh** to see unsaved changes, or **Export PDF** to save the file. Each refresh takes a couple of seconds because it renders the real PDF.
+
 ### Export to PDF
 
 1. Open a `.md` file
@@ -56,12 +58,37 @@ Per-document YAML at the top of a `.md` file can set title, author, date, custom
 | Requirement | Details |
 | --- | --- |
 | **Chrome or Edge** | Required for PDF export (local browser, not uploaded anywhere) |
-| **Node.js on PATH** | Recommended on Windows for reliable PDF export (`node --version`) |
 | **VS Code / Cursor** | Version `1.85.0` or newer |
+
+Node.js is **not** required. Since 0.2.4, exports run on the editor's own runtime.
 
 ---
 
 ## Troubleshooting
+
+When an export fails, click **Show Log** on the error notification (or open the **Output** panel → **MD-PDF Exporter**) for the full error. Include it when you open an issue.
+
+---
+
+### "Cannot write file.pdf: the file is open in another program"
+
+The previous PDF is still open in a viewer that locks it (for example Adobe Acrobat or Reader).
+
+**Fix:** close the PDF and export again, or set `pdfexporter.outputDirectory` to another folder.
+
+---
+
+### Mermaid diagram shows "Mermaid diagram could not be rendered"
+
+The diagram has a syntax error. The red box shows Mermaid's error message and the diagram source; fix the line it points to and export again. Other diagrams in the document still render.
+
+---
+
+### Remote images (`https://…`) are missing
+
+Images that do not load within 15 seconds (for example blocked by a proxy or VPN) are skipped so the export still completes. Download the image next to the `.md` file and use a relative path instead.
+
+---
 
 ### PDF export failed: "Failed to launch the browser process"
 
@@ -117,11 +144,14 @@ flowchart TD
 
 ### MD Preview panel is blank or shows an error
 
+The preview runs the same export as **Export to PDF**, so the same fixes apply (browser path, timeouts, images). Click **Show Log** in the red banner for the full error.
+
 **Fix:**
 
-1. Reload the window: Command Palette → **Developer: Reload Window**
-2. Check the sample file: `examples/sample.md`
-3. Open an issue with the error text from the preview panel
+1. Click **Refresh** in the preview toolbar
+2. Reload the window: Command Palette → **Developer: Reload Window**
+3. Check the sample file: `examples/sample.md`
+4. Open an issue with the error text from the log
 
 ---
 
@@ -146,11 +176,13 @@ Search **Installed** for: `MD-PDF Exporter` or `@installed pdfexporter`
 
 ### PDF opens with an error in the built-in viewer (e.g. tomoki1207.pdf)
 
-The export may have succeeded. The extension opens PDFs in your **system viewer** to avoid issues with some built-in PDF extensions.
+Error such as `Requesting object that isn't resolved yet pattern_p3_1`.
 
-**Fix:**
+The PDF is valid; the viewer is not. That extension bundles PDF.js 2.10 (2021), which fails on color emoji (✅, ⏳, …) used on more than one page. Since **0.2.5** the exporter draws emoji as images, so new exports open without this error. Re-export PDFs made with older versions.
 
-1. Open the `.pdf` file from Explorer or your Downloads/output folder
+If another PDF still fails in that viewer:
+
+1. Open the `.pdf` from Explorer in Edge, Chrome or Acrobat (the export notification has **Open in Default Viewer**)
 2. Or set your OS default PDF app and use **Reveal in File Explorer** from the success notification
 
 ---
@@ -159,12 +191,11 @@ The export may have succeeded. The extension opens PDFs in your **system viewer*
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `pdfexporter.outputDirectory` | `""` | PDF output folder (empty = same folder as `.md`) |
+| `pdfexporter.outputDirectory` | `""` | PDF output folder (empty = same folder as `.md`; relative paths start from the `.md` file's folder) |
 | `pdfexporter.executablePath` | `""` | Path to Chrome/Edge |
 | `pdfexporter.pageFormat` | `A4` | A4, Letter, Legal, Tabloid |
 | `pdfexporter.renderMermaid` | `true` | Render Mermaid in PDF and preview |
 | `pdfexporter.mermaidTheme` | `default` | default, dark, forest, neutral |
-| `pdfexporter.showLogo` | `true` | Logo in exported PDF |
 | `pdfexporter.headerFooter.enabled` | `true` | Header and footer in PDF |
 | `pdfexporter.headerFooter.showPageNumbers` | `true` | Page numbers in footer |
 | `pdfexporter.batchRecursive` | `false` | Subfolders when exporting a folder |

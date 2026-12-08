@@ -2,7 +2,7 @@
   "name": "pdfexporter",
   "displayName": "MD-PDF Exporter",
   "description": "Export Markdown files to PDF with Mermaid diagrams and local images rendered inline.",
-  "version": "0.2.3",
+  "version": "0.2.7",
   "publisher": "ramdeoangh",
   "icon": "package/assets/img/mdexport.png",
   "repository": {
@@ -110,7 +110,7 @@
         "pdfexporter.outputDirectory": {
           "type": "string",
           "default": "",
-          "description": "Directory for exported PDFs. Empty means same folder as the Markdown file."
+          "description": "Directory for exported PDFs. Empty means same folder as the Markdown file. Relative paths are resolved from the Markdown file's folder."
         },
         "pdfexporter.executablePath": {
           "type": "string",
@@ -165,11 +165,6 @@
           "default": 60000,
           "description": "Maximum time (ms) to wait for diagram rendering before exporting."
         },
-        "pdfexporter.showLogo": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show 'Powered by MD-PDF Exporter' branding at the end of exported PDFs."
-        },
         "pdfexporter.headerFooter.enabled": {
           "type": "boolean",
           "default": true,
@@ -209,6 +204,7 @@
     "highlight.js": "^11.10.0",
     "markdown-it": "^14.1.0",
     "mermaid": "^11.4.0",
+    "pdfjs-dist": "6.3.289",
     "puppeteer-core": "^23.10.0"
   }
 }

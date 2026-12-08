@@ -60,7 +60,6 @@ export function resolveExportSettings(options: {
     marginRight: pdf.marginRight ?? options.config.marginRight,
     renderMermaid: pdf.renderMermaid ?? options.config.renderMermaid,
     mermaidTheme: pdf.mermaidTheme ?? options.config.mermaidTheme,
-    showLogo: pdf.showLogo ?? options.config.showLogo,
     headerFooterEnabled: pdf.showHeaderFooter ?? options.config.headerFooterEnabled,
     showPageNumbers: pdf.showPageNumbers ?? options.config.showPageNumbers,
     batchRecursive: options.config.batchRecursive,

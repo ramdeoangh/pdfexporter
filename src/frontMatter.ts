@@ -1,7 +1,6 @@
 import matter from "gray-matter";
 
 export interface PdfFrontMatter {
-  showLogo?: boolean;
   logo?: string;
   showPageNumbers?: boolean;
   showHeaderFooter?: boolean;

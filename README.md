@@ -29,7 +29,7 @@ Or install from the web: [marketplace.visualstudio.com/items?itemName=ramdeoangh
 
 ```bash
 # Or install from the command line (Cursor)
-cursor --install-extension pdfexporter-0.2.1.vsix
+cursor --install-extension pdfexporter-0.2.6.vsix
 ```
 
 ### Option 3 — Build from source
@@ -50,7 +50,8 @@ Install the generated `package/pdfexporter-*.vsix` as above, or press `F5` to ru
 | --- | --- |
 | **Browser** | Google Chrome or Microsoft Edge (for PDF rendering) |
 | **Editor** | VS Code or Cursor `1.85.0+` |
-| **Windows tip** | Keep `node` on your PATH for reliable exports |
+
+Node.js does not need to be installed: exports run on the editor's own runtime.
 
 If the browser is not auto-detected, set `pdfexporter.executablePath` in Settings.
 
@@ -81,7 +82,7 @@ If the browser is not auto-detected, set `pdfexporter.executablePath` in Setting
 | --- | --- |
 | **Mermaid & diagrams** | ` ```mermaid ` blocks render as real diagrams in the PDF |
 | **Local images** | `![alt](./image.png)` embedded from your project |
-| **MD Preview** | Live preview panel before you export |
+| **MD Preview** | Shows the exact PDF before you export, unsaved edits included; refreshes on save |
 | **Front matter** | Title, author, date, logo, margins per document |
 | **Headers & footers** | Custom text and page numbers on every page |
 | **Batch export** | Export every `.md` file in a folder at once |
@@ -97,7 +98,6 @@ title: Architecture Review
 author: Jane Doe
 date: 2026-06-15
 pdf:
-  showLogo: true
   logo: ./assets/logo.png
   header: "CONFIDENTIAL"
   footer: "Acme Corp"
@@ -126,12 +126,11 @@ flowchart TD
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `pdfexporter.outputDirectory` | `""` | Output folder (empty = same folder as the `.md` file) |
+| `pdfexporter.outputDirectory` | `""` | Output folder (empty = same folder as the `.md` file; relative paths start from the `.md` file's folder) |
 | `pdfexporter.executablePath` | `""` | Path to Chrome/Edge |
 | `pdfexporter.pageFormat` | `A4` | A4, Letter, Legal, Tabloid |
 | `pdfexporter.renderMermaid` | `true` | Render Mermaid diagrams |
 | `pdfexporter.mermaidTheme` | `default` | default, dark, forest, neutral |
-| `pdfexporter.showLogo` | `true` | “Powered by MD-PDF Exporter” branding at end of PDF |
 | `pdfexporter.headerFooter.enabled` | `true` | Header and footer in PDFs |
 | `pdfexporter.headerFooter.showPageNumbers` | `true` | Page numbers in the footer |
 | `pdfexporter.batchRecursive` | `false` | Include subfolders when exporting a folder |
